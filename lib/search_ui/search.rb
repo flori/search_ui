@@ -109,7 +109,7 @@ class SearchUI::Search
   #   object or nil if cancelled. In multi mode, returns an Array of picked
   #   items or nil if cancelled.
   def start
-    @output.print reset
+    @output.print enter_alternate_screen, reset
     @matchables  = @match.('').dup
     @matchables.delete(@all) unless @all.nil?
     @matchables.delete(@none) unless @none.nil?
@@ -134,6 +134,8 @@ class SearchUI::Search
       end
       result = refresh
     end
+  ensure
+    @output.print exit_alternate_screen
   end
 
   private

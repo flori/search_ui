@@ -18,7 +18,7 @@ Gem::Specification.new do |s|
   s.licenses = ["MIT".freeze]
   s.rdoc_options = ["--title".freeze, "SearchUI -- Search User Interface".freeze, "--main".freeze, "README.md".freeze]
   s.required_ruby_version = Gem::Requirement.new(">= 2.0".freeze)
-  s.rubygems_version = "4.1.1".freeze
+  s.rubygems_version = "4.1.2".freeze
   s.summary = "Library to provide a user interface for searching in a console".freeze
 
   s.specification_version = 4
@@ -28,6 +28,6 @@ Gem::Specification.new do |s|
   s.add_development_dependency("simplecov".freeze, ["~> 0.0".freeze])
   s.add_development_dependency("debug".freeze, [">= 0".freeze])
   s.add_runtime_dependency("tins".freeze, ["~> 1.0".freeze])
-  s.add_runtime_dependency("term-ansicolor".freeze, ["~> 1.0".freeze])
+  s.add_runtime_dependency("term-ansicolor".freeze, ["~> 1.13".freeze])
   s.add_runtime_dependency("amatch".freeze, ["~> 0.0".freeze])
 end

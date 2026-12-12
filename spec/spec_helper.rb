@@ -4,4 +4,5 @@ begin
 rescue LoadError
 end
 require 'rspec'
+require 'tins/xt'
 require 'search_ui'

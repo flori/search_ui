@@ -81,4 +81,27 @@ describe SearchUI::Search do
       expect(relative).to eq 3
     end
   end
+
+  describe '#start' do
+    let(:output) { double('output') }
+
+    it 'enters and exits the alternate screen' do
+      search = described_class.new(
+        height: height,
+        output: output,
+        match:  ->(_a) { items },
+        query:  ->(_a, _m, _s) { '' },
+        found:  ->(_a, _m, _s) { items.first }
+      ).expose
+
+      allow(search).to receive(:getc).and_return(true)
+      allow(output).to receive(:print)
+
+      expect(search.start).to eq items.first
+      expect(output).to have_received(:print)
+        .with("\e[?1049h", "\e[0m")
+      expect(output).to have_received(:print)
+        .with("\e[?1049l")
+    end
+  end
 end
