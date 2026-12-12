@@ -13,7 +13,7 @@ GemHadar do
     array of objects and pick one of the remaining objects.
   EOT
 
-  test_dir    'spec'
+  spec_dir    'spec'
 
   ignore      '.*.sw[pon]', 'pkg', 'Gemfile.lock', 'coverage', '.AppleDouble',
     'tags', '.DS_Store', '.yardoc', 'doc', 'cscope.out'
