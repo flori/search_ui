@@ -197,7 +197,7 @@ class SearchUI::Search
   def getc
     interrupted = [ Interrupt, Errno::ENOTTY ]
     interrupted << IRB::Abort if defined? IRB::Abort
-    print hide_cursor
+    @output.print hide_cursor
     STDIN.raw(min: 1, intr: true) do |io|
       c = io.getc
       case c
@@ -282,6 +282,6 @@ class SearchUI::Search
   rescue *interrupted
     false
   ensure
-    print show_cursor
+    @output.print show_cursor
   end
 end
